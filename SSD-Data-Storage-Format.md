@@ -4,7 +4,7 @@
 every meta key indicates a redis key.
 
 ## child element key
-every child element key indicates an child element of composite data type key in redis, like hash/set/zset/list.
+every child element key indicates an child element of composite data type key(hash/set/zset/list) in redis.
 
 ## Meta value
 
