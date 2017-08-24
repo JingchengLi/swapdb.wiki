@@ -1,5 +1,5 @@
 **访问冷数据性能的测试, 相关参数的调优**
-### 测试环境
+## 测试环境
 相同配置服务端、客户机各1台：
 
 CPU: 24 Cores, Intel(R) Xeon(R) CPU E5-2650 v4 @ 2.20GHz
@@ -12,10 +12,10 @@ NETWORK CARD: Intel Corporation I350 Gigabit Network Connection (rev 01)
 
 DISK: Intel® SSD DC S3520 Series 1.6T
 
-### 测试接口
+## 测试接口
 set和get
 
-### 测试条件
+## 测试条件
 写入1亿个string类型key, value长度为200, 并且全部转存到ssdb, redis配置aof持久化.
 
 1.	Value为非重复字符, 压缩比为1:2
@@ -24,7 +24,7 @@ set和get
 
 注: 压缩比为在该key转存到ssdb占用磁盘大小/原生redis中占用内存大小, 主要为了展示出不同数据对读写性能有一定影响.
 
-### 配置参数
+## 配置参数
 swap中ssdb最底层采用的是 RocksDB 做为持久化存储, 冷数据读取的性能主要关心及测试rocksdb以下参数:
 
 Writer: ssdb的写工作线程
@@ -37,11 +37,11 @@ use_direct_reads: ssdb是否使用系统page缓存
 
 cache_index_and_filter_blocks: block索引和bloom filter是否存到block缓存中, 如果是, 则会被数据块置换出去
 
-### ssdb线程数与读写tps及tp指标关系
+## ssdb线程数与读写tps及tp指标关系
 
 ![com_ratio_1_2_writers](https://github.com/JRHZRD/swapdb/wiki/images/com_ratio_1_2_writers.png)
 
-#### 压缩比1:2  不同写线程部分测试数据
+### 压缩比1:2  不同写线程部分测试数据
 
 writers|TPS|TP50|TP90|TP99|TP999|TP100
 |-|-|-|-|-|-|-|
@@ -55,7 +55,7 @@ writers|TPS|TP50|TP90|TP99|TP999|TP100
 
 ![com_ratio_1_2_readers](https://github.com/JRHZRD/swapdb/wiki/images/com_ratio_1_2_readers.png)
 
-#### 压缩比1:2  不同读线程部分测试数据
+### 压缩比1:2  不同读线程部分测试数据
 
 readers|TPS|TP50|TP90|TP99|TP999|TP100
 |-|-|-|-|-|-|-|
@@ -69,7 +69,7 @@ readers|TPS|TP50|TP90|TP99|TP999|TP100
 
 ![com_ratio_1_16_writers](https://github.com/JRHZRD/swapdb/wiki/images/com_ratio_1_16_writers.png)
 
-#### 压缩比1:16  不同写线程部分测试数据
+### 压缩比1:16  不同写线程部分测试数据
 
 writers|TPS|TP50|TP90|TP99|TP999|TP100
 |-|-|-|-|-|-|-|
@@ -83,7 +83,7 @@ writers|TPS|TP50|TP90|TP99|TP999|TP100
 
 ![com_ratio_1_16_readers](https://github.com/JRHZRD/swapdb/wiki/images/com_ratio_1_16_readers.png)
 
-#### 压缩比1:16  不同读线程部分测试数据
+### 压缩比1:16  不同读线程部分测试数据
 
 readers|TPS|TP50|TP90|TP99|TP999|TP100
 |-|-|-|-|-|-|-|
@@ -97,10 +97,10 @@ readers|TPS|TP50|TP90|TP99|TP999|TP100
 
 小结: 实际中写性能需求比读性能小, 推荐设置writer 8, reader 12.
 
-### 无缓存IO读写的性能
+## 无缓存IO读写的性能
 设置use_direct_reads为yes, block cache size为16M, 读数据直接访问硬盘.
 
-#### 压缩比1:2  直接读取IO性能
+### 压缩比1:2  直接读取IO性能
 
 ||Threads|TPS|TP50|TP90|TP99|TP999|TP100|IOPS(M/s)
 |-|-|-|-|-|-|-|-|-|
@@ -111,7 +111,7 @@ Get|12|9651.02|11|11|12|13|14|380
 Set|16|10129.14||||||400
 Get|24|11622.50||||||460
 
-#### 压缩比1:16  直接读取IO性能
+### 压缩比1:16  直接读取IO性能
 
 ||Threads|TPS|TP50|TP90|TP99|TP999|TP100|IOPS(M/s)
 |-|-|-|-|-|-|-|-|-|
@@ -124,17 +124,17 @@ Get|24|49978.00||||||240
 
 当use_direct_reads设置yes后, tps下降50%以上, 增加线程数能带来一定性能提升, 但线程数多时影响变小.跟硬盘IOPS线性相关. 实际中use_direct_reads应该设置为no.
 
-### 缓存block索引和bloom filter的性能影响
+## 缓存block索引和bloom filter的性能影响
 
 cache_index_and_filter_blocks设置为yes后, 内存占用虽然减少了大约200M, 但是set/get tps下降至2-3千, 影响很大, 实际中必须设置为no.
 
-### Cache size与key数量关系
+## Cache size与key数量关系
 
 Rocksdb有2层cache, 自身的block cache和系统的page cache, 其中前者缓冲的是未压缩的数据, 后者为压缩过的数据. 对压缩过的数据, 需要占用cpu进行解压. Key/value都在block cache时性能更好, 测试下cache与key/value数量的关系.
 
 设置use_direct_reads为yes禁止系统缓存影响.
 
-#### cache size与keys数量关系
+### cache size与keys数量关系
 
 Cache size(MB)|16|100|300|500|1000
 |-|-|-|-|-|-|
@@ -144,11 +144,11 @@ Redis keys数量(w)|6.7|42|122|205|409
 
 当key完全block cache时, get tps能达到8w. 但可以看到其对内存消耗很大, 而同样大的内存redis能存更多key. 实际中建议使用最小值16M, 只使用page cache.
 
-### Cache size与性能关系
+## Cache size与性能关系
 
 ![com_ratio_1_2_cache](https://github.com/JRHZRD/swapdb/wiki/images/com_ratio_1_2_cache.png)
 
-#### 压缩比1:2 不同cache size性能测试数据
+### 压缩比1:2 不同cache size性能测试数据
 
 Cache size||TPS|TP50|TP90|TP99|TP999|TP100|used memory
 |-|-|-|-|-|-|-|-|-|
@@ -165,7 +165,7 @@ Cache size||TPS|TP50|TP90|TP99|TP999|TP100|used memory
 
 ![com_ratio_1_16_cache](https://github.com/JRHZRD/swapdb/wiki/images/com_ratio_1_16_cache.png)
 
-#### 压缩比1:16 不同cache size性能测试数据
+### 压缩比1:16 不同cache size性能测试数据
 
 Cache size||TPS|TP50|TP90|TP99|TP999|TP100|used memory
 |-|-|-|-|-|-|-|-|-|
@@ -184,7 +184,7 @@ Cache size||TPS|TP50|TP90|TP99|TP999|TP100|used memory
 
 原因可参考: [关于ssdb性能方面的一些思考](http://blog.csdn.net/woodbean/article/details/52694651)
 
-### 建议配置
+## 建议配置
 Writer: 8
 
 Reader: 12
@@ -195,7 +195,7 @@ use_direct_reads: no
 
 cache_index_and_filter_blocks: no
 
-#### 基于该配置下冷数据(压缩比1:2)的访问性能
+### 基于该配置下冷数据(压缩比1:2)的访问性能
 ||TPS|TP50|TP90|TP99|TP999|TP100
 |-|-|-|-|-|-|-|
 Set|24759.22|5|5|5|6|11
