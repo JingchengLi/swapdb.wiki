@@ -18,7 +18,7 @@ set和get
 ### 测试条件
 写入1亿个string类型key, value长度为200, redis配置aof持久化.
 
-PS:纯冷数据访问性能参考 [Cold-key-performance-and-ssdb-config(suggested)](https://github.com/JRHZRD/swapdb/wiki/Cold-key-performance-and-ssdb-config(suggested))
+PS:纯冷数据访问性能参考 [Cold-key-performance-and-ssdb-config(suggested)](https://github.com/JRHZRD/swapdb/wiki/Swapdb-In-SSD-Workload-Performance-Benchmarks)
 
 ### 热数据性能对比
 
