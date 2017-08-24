@@ -12,7 +12,7 @@
 * Zset类型score精度及范围问题, 范围保证在±2.8e12, 精度保证小数点后(3-5)位
 * Zset类型不支持±inf zadd写入, 但是支持zrangebyscore ±inf查询
 * Del/exists限定为一次操作单个key
-* migrate不支持keys, 一次只能迁移一个key
+* migrate不支持多key迁移, 一次只能迁移一个key
 * scan相关命令暂不支持.
 * 不支持block api(blpop等), 不支持HyperLogLog (pfadd等), 不支持sort, 不支持linsert/lrem
 * 不支持eval (lua脚本)
