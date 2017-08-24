@@ -54,10 +54,46 @@ cache_index_and_filter_blocks: block索引和bloom filter是否存到block缓存
 ![set_get_pipeline_performance](https://github.com/JRHZRD/swapdb/wiki/images/set_get_pipeline_performance.png)
 
 |pipeline|Pika|Redis|Swap|
-| ------| ------| ------| ------ |
+|-|-|-|-|
 |Set|239980.81|350852.5|253164.55|
 |Get|363490.97|563126.50|555679|
 
 ### 冷热数据混合性能
 
 1亿个key, val长度为200, 1/3数据在redis, 2/3数据在ssdb.
+
+![redis_hit_tps](https://github.com/JRHZRD/swapdb/wiki/images/redis_hit_tps.png)
+
+热数据命中率(%)||TPS|TP50|TP90|TP99|TP999|TP100
+|-|-|-|-|-|-|-|-|
+100|Set|121891.75|1|1|2|3|3
+||Get|145921.48|1|1|1|2|4
+98.5|Set|119617.23|1|1|2|2|3
+||Get|144425.19|1|1|1|2|4
+80.6|Set|108073.05|1|2|2|2|4
+||Get|133511.36|1|1|2|2|5
+67.2|Set|94517.96|1|2|4|4|5
+||Get|123578.84|1|2|2|3|4
+51.3|Set|51797.37|1|4|5|6|7
+||Get|105775.33|1|2|2|3|4
+
+![redis_hit_tps_pipeline](https://github.com/JRHZRD/swapdb/wiki/images/redis_hit_tps_pipeline.png)
+
+%|100|98.5|80.6|67.2|51.3
+|-|-|-|-|-|-|
+Set|251004.02|221483.95|166861.34|98058.45|54567.85
+Get|553403.44|459558.81|269614.44|173250.17|107422.92
+
+### 内存及硬盘占用对比
+
+||Memory|硬盘占用(开启aof持久化)
+|-|-|-|
+redis|27.8G|23G aof文件
+Pika|400M|16G
+Ssdb|6.5G|22G
+Swap(All hot)|27.8G|23G aof file
+Swap(All cold)|7.7G|19G: Aof file(4G)+ssdb data(15G)
+
+### 性能总结
+显然, Swap热数据的访问性能和redis是基本一致的, 而其冷数据的访问性能虽然大打折扣, 但是也是能满足一定的性能要求, 而且如果某部分冷数据在一段时间访问需求增大时, swap可以将其加载成热数据, 其性能也可以在很短的时间内大大提升.
+当某部分数据一段时间内访问很少或没有时, swap可以将其转存到硬盘中, 从而达到节约内存的目的. 即成为热数据满足对其访问性能要求高, 成为冷数据满足节约内存的目的, 在高性能与节约内存二者间达到平衡.
