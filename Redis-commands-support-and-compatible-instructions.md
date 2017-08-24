@@ -7,20 +7,23 @@
 * Keys:exists/persist/expire/pexpire/expireAt/pexpireAt/del/type/ttl/pttl/dump/restore/keys
 
 ## 与redis的差异
-* 只支持DB 0
+### API差异
 * Set不可以覆盖其他类型key, 返回错误.
 * Zset类型score精度及范围问题, 范围保证在±2.8e12, 精度保证小数点后(3-5)位
 * Zset类型不支持±inf zadd写入, 但是支持zrangebyscore ±inf查询
 * Del/exists限定为一次操作单个key
-* Del删除ssdb key有删除确认操作, 有一定延迟, 在批量删除时会比较明显
 * migrate不支持keys, 一次只能迁移一个key
+* scan相关命令暂不支持.
+* 不支持block api(blpop等), 不支持HyperLogLog (pfadd等), 不支持sort, 不支持linsert/lrem
+* 不支持eval (lua脚本)
+
+### 其他差异
+* 只支持DB 0
+* Del删除ssdb key索引有删除确认操作, 有一定延迟, 在批量删除时会比较明显，不影响读写结果正确性
 * 不支持min-slaves-to-write/ min-slaves-max-lag参数.
 * 不支持从节点的从节点功能
 * 禁止从节点重启后增量同步, 而是直接进行全量同步
 * Info信息中的sync_full计数与原生不一致, 使用从节点中的sync_full_ok统计成功完成全量同步次数.
-* scan相关命令暂不支持.
-* 不支持block api(blpop等), 不支持HyperLogLog (pfadd等), 不支持sort, 不支持linsert/lrem
-* 不支持eval (lua脚本)
 * total_commands_processed 计数除了外连客户端命令, 还包括内部ssdb回调命令.
 * Maxmemory-policy支持三种配置:allkeys-lfu/volatile-lfu/noeviction, 其他设置无效.
 
