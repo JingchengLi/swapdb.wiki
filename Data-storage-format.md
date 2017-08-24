@@ -1,0 +1,1 @@
+![](https://raw.githubusercontent.com/wiki/JRHZRD/swapdb/images/data_format.jpg)
