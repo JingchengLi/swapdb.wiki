@@ -15,14 +15,14 @@ Encoding layout：
 * type(1 byte)：当前版本key的类型(hash/set/zset),分别对应H、S、Z
 * version(2 bytes)：当前key哪个版本是有效的，其他的版本则是需要删除的
 * deleted flag(1 byte)：当前版本的key是否已被删除（字符'D'表示该key被删除，字符'Ｅ'表示该key未被删除）
-* len(8字节)：当前版本key的子元素个数
+* len(8 bytes)：当前版本key的子元素个数
 
 ### List Meta value
 Encoding layout：
 > type | version | deleted flag | len | left | right
 * type为L
-* left（８个字节）为list最左节点元素的序号
-* right（８个字节）为最右节点元素的序号
+* left（８ bytes）为list最左节点元素的序号
+* right（８ bytes）为最右节点元素的序号
 
 ### String Meta value
 Encoding layout：
@@ -40,7 +40,7 @@ Every child element key indicates an child element of composite data type key(ha
 
 ### List child element encoding layout：
 > S | keylen | key | version | seq
-* 其中，seq（８个字节）为该元素插入序号
+* 其中，seq（８ bytes）为该元素插入序号
 
 ### zset score of zset child element encoding layout：
 > Z | keylen | key | version | score | field
