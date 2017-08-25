@@ -1,22 +1,22 @@
-# Performance Test
+Performance Test
 ## 测试环境
-相同配置服务端、客户机各1台：
+_相同配置服务端、客户机各1台：_
 
-CPU: 24 Cores, Intel(R) Xeon(R) CPU E5-2650 v4 @ 2.20GHz
-
-MEM: 251G DDR4
-
-OS: CentOS Linux release 7.3.1611 (Core)
-
-NETWORK CARD: Intel Corporation I350 Gigabit Network Connection (rev 01)
-
-DISK: Intel® SSD DC S3520 Series 1.6T
+    CPU: 24 Cores, Intel(R) Xeon(R) CPU E5-2650 v4 @ 2.20GHz
+    
+    MEM: 251G DDR4
+    
+    OS: CentOS Linux release 7.3.1611 (Core)
+    
+    NETWORK CARD: Intel Corporation I350 Gigabit Network Connection (rev 01)
+    
+    DISK: Intel® SSD DC S3520 Series 1.6T
 ## 测试接口
-set和get
+_set和get_
 ## 测试条件
-写入1亿个string类型key, value长度为200, redis配置aof持久化.
+_写入1亿个string类型key, value长度为200, redis配置aof持久化._
 
-PS:纯冷数据访问性能参考 [Swapdb-In-SSD-Workload-Performance-Benchmarks](https://github.com/JRHZRD/swapdb/wiki/Swapdb-In-SSD-Workload-Performance-Benchmarks)
+_PS:纯冷数据访问性能参考 [Swapdb-In-SSD-Workload-Performance-Benchmarks](https://github.com/JRHZRD/swapdb/wiki/Swapdb-In-SSD-Workload-Performance-Benchmarks)_
 
 ## 热数据性能对比
 
@@ -42,7 +42,7 @@ PS:纯冷数据访问性能参考 [Swapdb-In-SSD-Workload-Performance-Benchmarks
 
 ## 冷热数据混合性能
 
-1亿个key, val长度为200, 1/3数据在redis, 2/3数据在ssdb.
+_1亿个key, val长度为200, 1/3数据在redis, 2/3数据在ssdb._
 
 ![redis_hit_tps](https://github.com/JRHZRD/swapdb/wiki/images/redis_hit_tps.png)
 
@@ -77,6 +77,6 @@ Swap(All hot)|27.8G|23G aof file
 Swap(All cold)|7.7G|19G: Aof file(4G)+ssdb data(15G)
 
 ## 性能总结
-显然, Swap热数据的访问性能和redis是基本一致的, 而其冷数据的访问性能虽然大打折扣, 但是也是能满足一定的性能要求, 而且如果某部分冷数据在一段时间访问需求增大时, swap可以将其加载成热数据, 其性能也可以在很短的时间内大大提升.
+_显然, Swap热数据的访问性能和redis是基本一致的, 而其冷数据的访问性能虽然大打折扣, 但是也是能满足一定的性能要求, 而且如果某部分冷数据在一段时间访问需求增大时, swap可以将其加载成热数据, 其性能也可以在很短的时间内大大提升._
 
-当某部分数据一段时间内访问很少或没有时, swap可以将其转存到硬盘中, 从而达到节约内存的目的. 即成为热数据满足对其访问性能要求高, 成为冷数据满足节约内存的目的, 在高性能与节约内存二者间达到平衡.
+_当某部分数据一段时间内访问很少或没有时, swap可以将其转存到硬盘中, 从而达到节约内存的目的. 即成为热数据满足对其访问性能要求高, 成为冷数据满足节约内存的目的, 在高性能与节约内存二者间达到平衡._
