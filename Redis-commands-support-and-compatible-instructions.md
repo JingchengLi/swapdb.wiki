@@ -8,7 +8,7 @@
 
 ## 与redis的差异
 ### API差异
-* Set不可以覆盖其他类型key, 返回错误.
+* Set操作不可以覆盖其他类型key, 返回错误.
 * Zset类型score精度及范围问题, 范围保证在±2.8e12, 精度保证小数点后(3-5)位
 * Zset类型不支持±inf zadd写入, 但是支持zrangebyscore ±inf查询
 * Del/exists限定为一次操作单个key
