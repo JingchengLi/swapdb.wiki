@@ -6,8 +6,8 @@
 * Zset:zadd/zrange/zrem/zincrby/zrank/zrevrank/zrevrange/zcard/zscore/zcount/zrangebyscore/zrevrangebyscore/zremrangebyrank/zremrangebyscore/zlexcount/zrangebylex/zrevrangebylex/zremrangebylex
 * Keys:exists/persist/expire/pexpire/expireAt/pexpireAt/del/type/ttl/pttl/dump/restore/keys
 
-## 与redis的差异
-### API差异
+## 与redis的兼容性说明
+### 与redis的API差异
 * Set操作不可以覆盖其他类型key, 返回错误.
 * Zset类型score精度及范围问题, 范围保证在±2.8e12, 精度保证小数点后(3-5)位
 * Zset类型不支持±inf zadd写入, 但是支持zrangebyscore ±inf查询
@@ -18,11 +18,11 @@
 * 不支持eval (lua脚本)
 
 ### 其他差异
-* 只支持DB 0
-* Del删除ssdb key索引有删除确认操作, 有一定延迟, 在批量删除时会比较明显，不影响读写结果正确性
+* 不支持多个database，只支持DB 0
+* 不支持给从节点添加从节点功能
+* 不支持redis4.0新增的从节点重启后仍然可能进行增量同步的功能
 * 不支持min-slaves-to-write/ min-slaves-max-lag参数.
-* 不支持从节点的从节点功能
-* 禁止从节点重启后增量同步, 而是直接进行全量同步
+* Del删除ssdb key索引有删除确认操作, 有一定延迟, 在批量删除时会比较明显，不影响读写结果正确性
 * Info信息中的sync_full计数与原生不一致, 使用从节点中的sync_full_ok统计成功完成全量同步次数.
 * total_commands_processed 计数除了外连客户端命令, 还包括内部ssdb回调命令.
 * Maxmemory-policy支持三种配置:allkeys-lfu/volatile-lfu/noeviction, 其他设置无效.
