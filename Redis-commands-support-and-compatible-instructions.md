@@ -39,5 +39,5 @@
 * total_commands_processed 计数除了外连客户端命令, 还包括内部ssdb回调命令.
 * Maxmemory-policy支持三种配置:allkeys-lfu/volatile-lfu/noeviction, 其他设置无效.
 
-**注：其他与key无关的命令, swapdb是与redis完全保持一致的, 如publish/auth/bgsave/client/cluster等**
+** 注：其他与key无关的命令, swapdb是与redis完全保持一致的, 如publish/auth/bgsave/client/cluster等 **
 
