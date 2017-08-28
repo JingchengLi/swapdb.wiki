@@ -1,6 +1,6 @@
 ## swap支持的redis APIs:
 * String
-    set/get/setnx/setex/psetex/getset/strlen/decr/decrby/incrby/incrbyFloat/incr/append/substr/setbit/getbit/setrange/getrange/bitcount
+`set/get/setnx/setex/psetex/getset/strlen/decr/decrby/incrby/incrbyFloat/incr/append/substr/setbit/getbit/setrange/getrange/bitcount`
 * List
     lpush/rpush/lpop/rpop/llen/lrange/ltrim/lindex/rpushx/lpushx/lset
 * Hash
