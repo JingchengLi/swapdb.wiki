@@ -1,4 +1,4 @@
-## swap支持的redis APIs:
+## swapdb支持的redis APIs:
 * String
 
 `set/get/setnx/setex/psetex/getset/strlen/decr/decrby/incrby/incrbyFloat/incr/append/substr/setbit/getbit/setrange/getrange/bitcount`
