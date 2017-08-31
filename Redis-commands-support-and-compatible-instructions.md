@@ -28,6 +28,7 @@
 * hscan/zscan/sscan相关命令暂不支持.
 * 不支持block api(blpop等), 不支持HyperLogLog (pfadd等), 不支持sort, 不支持linsert/lrem.
 * 不支持eval (lua脚本).
+* 不支持事务.
 
 ### 其他差异
 * 不支持多个database，只支持DB 0.
