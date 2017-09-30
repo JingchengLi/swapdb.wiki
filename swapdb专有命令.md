@@ -2,7 +2,7 @@
 
     storetossdb <key>
 
-`该命令用于将某个key从redis手动转存到ssdb。`
+> 该命令用于将某个key从redis手动转存到ssdb。
 
     dumpfromssdb <key>
 
