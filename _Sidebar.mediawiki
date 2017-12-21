@@ -1,5 +1,5 @@
 '''Contents'''
-* [[swapdb介绍]]
+* [[Home|swapdb介绍]]
 * [[构建&快速开始]]
 * '''swapdb实现原理'''
 ** [[热度统计]]
